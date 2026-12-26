@@ -1,7 +1,7 @@
 {
   "name": "@useauthio/svelte",
   "version": "0.2.2",
-  "description": "Authio Svelte / SvelteKit SDK \u2014 server-side session verification + Svelte stores for multi-org auth.",
+  "description": "Authio Svelte / SvelteKit SDK — server-side session verification + Svelte stores for multi-org auth.",
   "author": "Authio",
   "license": "MIT",
   "repository": {
@@ -53,7 +53,7 @@
     "tsup": "^8.3.0",
     "typescript": "^5.6.0",
     "vite": "^6.4.6",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.12"
   },
   "packageManager": "pnpm@10.12.1",
   "engines": {
