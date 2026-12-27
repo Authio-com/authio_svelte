@@ -1,5 +1,6 @@
 import { writable, type Writable } from "svelte/store";
 import type { Session } from "@useauthio/node";
+import { version } from "../package.json";
 
 export type { Session } from "@useauthio/node";
 
@@ -62,6 +63,7 @@ export async function signIn(opts: SignInOptions): Promise<void> {
     headers: {
       "content-type": "application/json",
       "X-Authio-Project": opts.projectId,
+      "X-Authio-SDK": `svelte/${version}`,
     },
     body: JSON.stringify({
       destination: opts.email,
