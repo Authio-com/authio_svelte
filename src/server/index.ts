@@ -1,7 +1,26 @@
 import { JwtVerifier, type Session } from "@useauthio/node";
+import { version } from "../../package.json";
+
+const DEFAULT_API_URL = "https://identity.authio.com";
+
+/**
+ * Up to 0.2.2 the default was `https://api.authio.com`, the management API,
+ * which did not serve the signing keys: every token was rejected.
+ */
+function authCoreUrl(url: string | undefined): string {
+  const base = (url ?? DEFAULT_API_URL).replace(/\/$/, "");
+  return base === "https://api.authio.com" ? DEFAULT_API_URL : base;
+}
 
 export interface VerifyOptions {
+  /** Your Authio identity host. Defaults to `https://identity.authio.com`. */
   apiUrl?: string;
+  /**
+   * Your project id (`proj_…`). Strongly recommended: every Authio project
+   * shares one signing key, so without it a token issued for someone else's
+   * project is accepted too.
+   */
+  projectId?: string;
   issuer?: string;
   audience?: string;
 }
@@ -32,13 +51,20 @@ const RESERVED_JWT_CLAIMS = new Set([
 const verifierCache = new Map<string, JwtVerifier>();
 
 function getVerifier(opts: VerifyOptions): JwtVerifier {
-  const apiUrl = (opts.apiUrl ?? "https://api.authio.com").replace(/\/$/, "");
+  const apiUrl = authCoreUrl(opts.apiUrl);
   const issuer = opts.issuer ?? apiUrl;
   const audience = opts.audience ?? "authio";
-  const key = `${apiUrl}|${issuer}|${audience}`;
+  const key = `${apiUrl}|${issuer}|${audience}|${opts.projectId ?? ""}`;
   let v = verifierCache.get(key);
   if (!v) {
-    v = new JwtVerifier(apiUrl, issuer, audience);
+    v = new JwtVerifier(
+      apiUrl,
+      issuer,
+      audience,
+      opts.projectId,
+      undefined,
+      `svelte/${version}`,
+    );
     verifierCache.set(key, v);
   }
   return v;

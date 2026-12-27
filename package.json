@@ -1,6 +1,6 @@
 {
   "name": "@useauthio/svelte",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Authio Svelte / SvelteKit SDK — server-side session verification + Svelte stores for multi-org auth.",
   "author": "Authio",
   "license": "MIT",
@@ -46,7 +46,7 @@
     }
   },
   "dependencies": {
-    "@useauthio/node": "^0.2.0"
+    "@useauthio/node": "^0.7.1"
   },
   "devDependencies": {
     "svelte": "^5.59.1",

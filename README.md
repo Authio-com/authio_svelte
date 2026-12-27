@@ -75,7 +75,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 ### Server (`@useauthio/svelte/server`)
 
-- `verifySessionCookie(token, { apiUrl?, issuer?, audience? })` — verify a
+- `verifySessionCookie(token, { projectId?, apiUrl?, issuer?, audience? })` — verify a
   JWT against the cached JWKS. Returns the typed `Session` or `null`.
   Cache-safe to call on every request.
 

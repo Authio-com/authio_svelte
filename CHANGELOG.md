@@ -4,6 +4,23 @@ All notable changes to `@useauthio/svelte` are documented here. This
 project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] — 2026-12-27
+
+### Fixed
+- `verifySessionCookie` rejected every token with the default settings: it
+  looked for the signing keys at `https://api.authio.com`, which did not
+  serve them. The default is now `https://identity.authio.com`, and the old
+  address means the same thing.
+
+### Added
+- `verifySessionCookie` takes `projectId`, and then refuses tokens issued for
+  any other project.
+- Requests send the library version, so Authio can show which version an app
+  runs.
+
+### Changed
+- `@useauthio/node` 0.2 → 0.7. Needs Node 20 or newer.
+
 ## [0.2.2] — 2026-06-13
 
 ### Fixed
