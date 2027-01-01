@@ -31,6 +31,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   const token = event.cookies.get("authio_session");
   event.locals.session = await verifySessionCookie(token, {
     apiUrl: process.env.PUBLIC_AUTHIO_API_URL,
+    projectId: import.meta.env.PUBLIC_AUTHIO_PROJECT_ID,
   });
   return resolve(event);
 };
@@ -75,7 +76,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 ### Server (`@useauthio/svelte/server`)
 
-- `verifySessionCookie(token, { projectId?, apiUrl?, issuer?, audience? })` — verify a
+- `verifySessionCookie(token, { projectId, allowAnyProject?, apiUrl?, issuer?, audience? })` — verify a
   JWT against the cached JWKS. Returns the typed `Session` or `null`.
   Cache-safe to call on every request.
 

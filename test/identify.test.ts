@@ -17,8 +17,8 @@ afterEach(() => vi.unstubAllGlobals());
 const HOST = "https://identity.authio.com";
 
 it("checks sessions against the identity host by default", async () => {
-  await verifySessionCookie("t");
-  expect(made.at(-1)).toEqual([HOST, HOST, "authio", undefined, undefined, `svelte/${pkg.version}`]);
+  await verifySessionCookie("t", { projectId: "proj_1" });
+  expect(made.at(-1)).toEqual([HOST, HOST, "authio", "proj_1", undefined, `svelte/${pkg.version}`]);
 });
 
 it("treats the old default address as the identity host", async () => {
