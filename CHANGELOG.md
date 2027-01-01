@@ -4,6 +4,11 @@ All notable changes to `@useauthio/svelte` are documented here. This
 project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] — 2027-01-01
+
+### Breaking
+- `verifySessionCookie` requires `projectId`. Without it, the call throws, and the error names the option. Before, it accepted tokens from any Authio project with only a warning. To opt out on purpose, pass `allowAnyProject: true`.
+
 ## [0.2.3] — 2026-12-27
 
 ### Fixed

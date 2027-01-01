@@ -24,18 +24,30 @@ vi.mock("@useauthio/node", async () => {
 });
 
 describe("verifySessionCookie", () => {
+  const withProject = { projectId: "proj_test" };
+
+  it("refuses to verify without a projectId", async () => {
+    await expect(verifySessionCookie("good")).rejects.toThrow(/projectId/);
+    await expect(verifySessionCookie(null)).rejects.toThrow(/projectId/);
+  });
+
+  it("accepts any project only with the explicit allowAnyProject opt-out", async () => {
+    const s = await verifySessionCookie("good", { allowAnyProject: true });
+    expect(s!.userId).toBe("user_123");
+  });
+
   it("returns null for missing token", async () => {
-    expect(await verifySessionCookie(null)).toBeNull();
-    expect(await verifySessionCookie(undefined)).toBeNull();
-    expect(await verifySessionCookie("")).toBeNull();
+    expect(await verifySessionCookie(null, withProject)).toBeNull();
+    expect(await verifySessionCookie(undefined, withProject)).toBeNull();
+    expect(await verifySessionCookie("", withProject)).toBeNull();
   });
 
   it("returns null for invalid token", async () => {
-    expect(await verifySessionCookie("bad")).toBeNull();
+    expect(await verifySessionCookie("bad", withProject)).toBeNull();
   });
 
   it("returns a typed Session for a valid token", async () => {
-    const s = await verifySessionCookie("good");
+    const s = await verifySessionCookie("good", withProject);
     expect(s).not.toBeNull();
     expect(s!.userId).toBe("user_123");
     expect(s!.sessionId).toBe("sess_abc");

@@ -21,6 +21,12 @@ export interface VerifyOptions {
    * project is accepted too.
    */
   projectId?: string;
+  /**
+   * Opt out of the project check. Defaults to false. Only for tooling that
+   * verifies tokens for several Authio projects on purpose. Without
+   * `projectId` and without this flag, verification throws.
+   */
+  allowAnyProject?: boolean;
   issuer?: string;
   audience?: string;
 }
@@ -92,6 +98,16 @@ export async function verifySessionCookie(
   token: string | null | undefined,
   opts: VerifyOptions = {},
 ): Promise<AuthioServerSession | null> {
+  // Checked before the token so a misconfigured app fails on its first
+  // request, not only when a cookie happens to be present. Thrown outside
+  // the try below, so it is not reported as an invalid token.
+  if (!opts.projectId?.trim() && opts.allowAnyProject !== true) {
+    throw new Error(
+      "authio: verifySessionCookie needs your projectId (proj_…). Pass projectId to " +
+        "verifySessionCookie. Only tooling that verifies tokens for several projects " +
+        "should pass allowAnyProject: true.",
+    );
+  }
   if (!token) return null;
   const verifier = getVerifier(opts);
   try {
